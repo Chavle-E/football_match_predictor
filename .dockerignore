@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.gitignore
+mlflow.db
+mlruns/
+mlartifacts/
+models/*.joblib
+models/*.json
+.DS_Store
+.vscode/
+.idea/
+README.md

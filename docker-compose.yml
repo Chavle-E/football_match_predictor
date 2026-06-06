@@ -1,0 +1,44 @@
+# ============================================================
+# docker-compose.yml  (Bonus)
+# ------------------------------------------------------------
+# ორი დამოუკიდებელი კონტეინერი:
+#   1) api     — FastAPI prediction service   ->  http://localhost:8000/docs
+#   2) mlflow  — MLflow tracking UI            ->  http://localhost:5000
+#
+# გაშვება:   docker compose up --build
+# ============================================================
+services:
+
+  # ---------- FastAPI პროგნოზის სერვისი ----------
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: epl-api
+    ports:
+      - "8000:8000"
+    environment:
+      # ვარჯიში build-ისას ჩაიწერა image-ში; აქ მხოლოდ serve-ს ვაკეთებთ.
+      MLFLOW_TRACKING_URI: "sqlite:////mlflow/mlflow.db"
+      MLFLOW_ARTIFACT_LOCATION: "file:///mlflow/mlartifacts"
+    volumes:
+      - mlflow-data:/mlflow
+    # build-ისას უკვე გავარჯიშებულია; თუ გვინდა MLflow UI-მ ნახოს run-ი,
+    # კონტეინერის გაშვებისას თავიდან ვუშვებთ ვარჯიშს გაზიარებულ volume-ზე.
+    command: >
+      sh -c "python -m src.train &&
+             uvicorn src.api:app --host 0.0.0.0 --port 8000"
+
+  # ---------- MLflow tracking UI ----------
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    container_name: epl-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+
+volumes:
+  mlflow-data:

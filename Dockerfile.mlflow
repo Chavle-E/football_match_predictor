@@ -1,0 +1,20 @@
+# ============================================================
+# Dockerfile.mlflow — MLflow tracking server / UI
+# ------------------------------------------------------------
+# ცალკე კონტეინერი, რომელიც ემსახურება MLflow UI-ს (port 5000).
+# კითხულობს ექსპერიმენტებს გაზიარებული volume-დან (/mlflow).
+# ============================================================
+FROM python:3.12-slim
+
+WORKDIR /mlflow
+
+RUN pip install --no-cache-dir mlflow==3.13.0
+
+EXPOSE 5000
+
+# MLflow UI — sqlite backend + ფაილური artifacts გაზიარებული volume-დან
+CMD ["mlflow", "server", \
+     "--backend-store-uri", "sqlite:////mlflow/mlflow.db", \
+     "--artifacts-destination", "/mlflow/mlartifacts", \
+     "--host", "0.0.0.0", \
+     "--port", "5000"]

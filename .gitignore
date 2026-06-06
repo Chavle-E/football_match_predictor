@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# MLflow
+mlflow.db
+mlartifacts/
+mlruns/
+
+# მოდელის artifacts (გენერირდება train.py-ით)
+models/model.joblib
+models/team_stats.json
+models/metadata.json
+models/classification_report.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
